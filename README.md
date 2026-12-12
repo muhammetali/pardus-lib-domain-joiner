@@ -1,5 +1,24 @@
 # Geçersiz OU ile katılma: önce/sonra ölçümü
 
+**13 Aralık:** Regresyon testleri ve Meson test tanımı PR'dan çıkarılıp bu dala
+taşındı (`tests/`). PR artık yalnız `src/domain_operations.py` değişikliğini
+içerir; başı `5399071`. Testli önceki baş `9ad111a`, fork'ta
+`archive/validate-ou-before-join-with-tests` dalında duruyor; `src/` iki başta
+birebir aynı.
+
+```sh
+# PR dalının kökünde, tests/ dizini oraya kopyalandıktan sonra:
+LANG=C.UTF-8 python3 -m unittest discover -s tests -v
+# başka bir kaynak sürümüne karşı:
+PARDUS_DOMAIN_JOINER_SOURCE=/yol/src LANG=C.UTF-8 python3 -m unittest discover -s tests -v
+```
+
+13 Aralık, Pardus 25.2: `5399071` üzerinde 5 test geçti
+(`2026-12-13/testler-5399071.log`); yamasız `2445ba8` kaynağında aynı testler
+sekiz alt senaryoda başarısız (`2026-12-13/testler-master-2445ba8.log`).
+Yeni başla paket yeniden derlenmedi; aşağıdaki paket ve `dh_auto_test` kayıtları
+`9ad111a` içindir.
+
 16 Ekim 2026, bağımsız Pardus 25.2 XFCE sanal makinesi.
 
 - Temel kaynak: `2445ba8df92905b7a6d5fecc2a34221f4f53a0f9`.
